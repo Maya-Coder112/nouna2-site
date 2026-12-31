@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3E7D3">
+<title>NOUNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F3E7D3'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23D08A81'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- زر الصوت -->
+<button id="mute" class="mute" aria-label="الصوت">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path class="spk" d="M4 9h3l4-3v12l-4-3H4z" fill="currentColor"/>
+    <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path class="cross" d="M15 9l5 6M20 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<!-- ============ 1) الفتحة ============ -->
+<section id="opening" class="scene opening">
+  <img class="deco tl" src="assets/roses_tl.svg" alt="" aria-hidden="true">
+  <img class="deco tr" src="assets/roses_tr.svg" alt="" aria-hidden="true">
+  <div class="open-inner">
+    <p class="eyebrow" id="openEyebrow"></p>
+    <h1 class="brand" id="openBrand"></h1>
+    <div class="sprig" aria-hidden="true"></div>
+    <p class="tagline" id="openTagline"></p>
+    <div class="cutout-wrap">
+      <img class="cutout" src="assets/girl_cut.png" alt="">
+    </div>
+    <button class="cta" id="cta"></button>
+  </div>
+</section>
+
+<!-- ============ 2) كلمة السر ============ -->
+<section id="gate" class="scene gate hidden">
+  <img class="deco tl" src="assets/roses_tl.svg" alt="" aria-hidden="true">
+  <img class="deco tr" src="assets/roses_tr.svg" alt="" aria-hidden="true">
+  <div class="gate-inner">
+    <p class="eyebrow" id="gateEyebrow"></p>
+    <h2 class="gate-title" id="gateTitle"></h2>
+    <p class="gate-hint" id="gateHint"></p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="keypad" id="keypad"></div>
+    <p class="err" id="gateErr"></p>
+  </div>
+</section>
+
+<!-- ============ العالم ============ -->
+<div id="world" class="world">
+  <div class="world-top" aria-hidden="true">
+    <img class="deco tl" src="assets/roses_tl.svg" alt="">
+    <img class="deco tr" src="assets/roses_tr.svg" alt="">
+  </div>
+
+  <!-- 3) ورقة الكلام -->
+  <section class="sec sec-quote" id="s-quote">
+    <div class="paper quote-card reveal">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="q-line" id="qLine1"></p>
+      <p class="q-line" id="qLine2"></p>
+      <p class="q-sign" id="qSign"></p>
+    </div>
+  </section>
+
+  <!-- 4) التلات كروت -->
+  <section class="sec sec-cards" id="s-cards">
+    <div class="cards">
+      <button class="notecard reveal" data-i="0">
+        <span class="nc-rose" aria-hidden="true"></span>
+        <span class="nc-title"></span>
+        <span class="nc-more">اضغطي</span>
+      </button>
+      <button class="notecard reveal" data-i="1">
+        <span class="nc-rose" aria-hidden="true"></span>
+        <span class="nc-title"></span>
+        <span class="nc-more">اضغطي</span>
+      </button>
+      <button class="notecard reveal" data-i="2">
+        <span class="nc-rose" aria-hidden="true"></span>
+        <span class="nc-title"></span>
+        <span class="nc-more">اضغطي</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 6) وقتنا مع بعض -->
+  <div class="skyzone">
+  <div class="skyzone-bg" aria-hidden="true"></div>
+  <div class="fade-top" aria-hidden="true"></div>
+  <div class="counter-bg" aria-hidden="true"></div>
+  <div class="fade-mid" aria-hidden="true"></div>
+
+  <section class="sec sec-counter" id="s-counter">
+    <div class="sec-inner">
+      <div class="counter-row">
+        <figure class="counter-photo reveal">
+          <img src="assets/two_flowers.jpg" alt="">
+        </figure>
+        <div class="count-card reveal">
+          <p class="eyebrow" id="countEyebrow"></p>
+          <h2 class="h2" id="countTitle"></h2>
+          <div class="caps">
+            <div class="cap"><span class="num" id="cDays">0</span><span class="lab" id="cLab0"></span></div>
+            <div class="cap"><span class="num" id="cHours">0</span><span class="lab" id="cLab1"></span></div>
+            <div class="cap"><span class="num" id="cMins">0</span><span class="lab" id="cLab2"></span></div>
+            <div class="cap"><span class="num" id="cSecs">0</span><span class="lab" id="cLab3"></span></div>
+          </div>
+          <p class="count-foot" id="countFoot"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) الرسالة -->
+  <section class="sec sec-letter" id="s-letter">
+    <div class="sec-inner">
+    <div class="paper letter-card reveal">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="l-eyebrow" id="letterEyebrow"></p>
+      <p class="l-greet" id="letterGreet"></p>
+      <div class="l-body" id="letterBody"></div>
+      <p class="l-close" id="letterClose"></p>
+      <p class="l-sign" id="letterSign"></p>
+    </div>
+    <div class="littles" id="littles"></div>
+    </div>
+  </section>
+    <div class="fade-bot" aria-hidden="true"></div>
+  </div>
+
+  <!-- 8) السما: شجرة القلب، الشمس، القمر -->
+  <div class="cosmos" id="cosmos">
+    <section class="cslide" id="s-tree">
+      <div class="csky csky-tree" aria-hidden="true"></div>
+      <div class="cveil" aria-hidden="true"></div>
+      <div class="cbody">
+        <p class="eyebrow c-eyebrow reveal" id="treeEyebrow"></p>
+        <h2 class="h2 c-h2 reveal" id="treeTitle"></h2>
+        <div class="tree-wrap" id="treeWrap">
+          <div class="petals" id="petals" aria-hidden="true"></div>
+          <svg id="treeSvg" class="tree" viewBox="0 0 400 430" role="img" aria-label="شجرة قلب">
+            <defs>
+              <linearGradient id="trunkG" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#A5764F"/>
+                <stop offset="60%" stop-color="#C08F63"/>
+                <stop offset="100%" stop-color="#E3BE97"/>
+              </linearGradient>
+              <radialGradient id="groundG" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2E4A1E" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#2E4A1E" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="dotG" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF8E4" stop-opacity="1"/>
+                <stop offset="24%" stop-color="#FFD79A" stop-opacity="0.98"/>
+                <stop offset="58%" stop-color="#FFAE4E" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#FF9B3D" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse class="ground" cx="200" cy="404" rx="130" ry="20" fill="url(#groundG)"/>
+            <g id="branches" fill="none" stroke="url(#trunkG)" stroke-linecap="round">
+              <path class="br" d="M200 402 C 200 362 197 320 200 274" stroke-width="15"/>
+              <path class="br" d="M199 318 C 184 298 170 274 158 250" stroke-width="8"/>
+              <path class="br" d="M199 308 C 216 288 230 268 240 248" stroke-width="8"/>
+              <path class="br" d="M200 292 C 190 280 184 270 180 258" stroke-width="6"/>
+              <path class="br" d="M200 286 C 210 274 216 264 220 252" stroke-width="6"/>
+              <path class="br" d="M172 270 C 166 258 162 250 160 240" stroke-width="5"/>
+              <path class="br" d="M226 264 C 232 254 236 246 238 236" stroke-width="5"/>
+              <path class="br" d="M200 348 C 188 336 178 326 170 314" stroke-width="5"/>
+              <path class="br" d="M200 344 C 212 332 222 322 230 310" stroke-width="5"/>
+            </g>
+            <g id="canopy"></g>
+            <g id="dots"></g>
+          </svg>
+          <span class="tap-ring" id="tapRing" aria-hidden="true"></span>
+        </div>
+        <p class="tree-note c-note reveal" id="treeNote"></p>
+      </div>
+    </section>
+
+    <section class="cslide cslide-sun" id="s-sun">
+      <div class="csky csky-sun" aria-hidden="true"></div>
+      <div class="cveil" aria-hidden="true"></div>
+      <div class="cbody">
+        <p class="eyebrow c-eyebrow reveal" id="sunEyebrow"></p>
+        <h2 class="h2 c-h2 reveal" id="sunTitle"></h2>
+        <div class="disc-wrap reveal">
+          <img class="disc disc-sun" src="assets/space_sun.png" alt="الشمس" />
+        </div>
+        <p class="c-note reveal" id="sunNote"></p>
+      </div>
+    </section>
+
+    <section class="cslide cslide-moon" id="s-moon">
+      <div class="csky csky-moon" aria-hidden="true"></div>
+      <div class="cveil" aria-hidden="true"></div>
+      <div class="cbody">
+        <p class="eyebrow c-eyebrow reveal" id="moonEyebrow"></p>
+        <h2 class="h2 c-h2 reveal" id="moonTitle"></h2>
+        <div class="disc-wrap reveal">
+          <img class="disc disc-moon" src="assets/space_moon.png" alt="القمر" />
+        </div>
+        <p class="c-note reveal" id="moonNote"></p>
+      </div>
+    </section>
+
+    <div class="c-fade-bot" aria-hidden="true"></div>
+  </div>
+
+  <!-- 9) الصور -->
+  <section class="sec sec-wall" id="s-wall">
+    <div class="wall-head reveal">
+      <p class="eyebrow" id="wallEyebrow"></p>
+      <h2 class="h2" id="wallTitle"></h2>
+    </div>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <!-- 10) الآخر -->
+  <footer class="foot">
+    <p class="foot-line" id="footLine"></p>
+    <p class="foot-heart" id="footHeart"></p>
+    <button class="foot-again" id="footAgain" type="button"></button>
+    <div class="sprig" aria-hidden="true"></div>
+  </footer>
+</div>
+
+<!-- مودال الكروت -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-card paper" role="dialog" aria-modal="true">
+    <button class="modal-x" id="modalX" aria-label="إغلاق">×</button>
+    <p class="m-title" id="mTitle"></p>
+    <p class="m-note" id="mNote"></p>
+  </div>
+</div>
+
+<audio id="song" src="assets/optional_music.mp3" loop preload="auto"></audio>
+
+<script src="settings.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
